@@ -75,6 +75,27 @@ const ar = {
     individual: {
       lead: "خدمات فردية متوفرة:",
       body: "حلاقة شعر الرجالة، تهذيب اللحية، وتنظيف البشرة. تواصل معنا لمعرفة التفاصيل وأسعار كل خدمة لحالها.",
+      eyebrow: "خدمات منفصلة",
+      title: "كل خدمة لحالها",
+      subtitle: "اختار يلي يناسبك — كل وحدة بتصير لحالها أو ضمن الباقة الكاملة.",
+      items: [
+        {
+          title: "حلاقة شعر الرجالة",
+          desc: "قص وتصفيف شعر احترافي يليق بستايلك.",
+        },
+        {
+          title: "تهذيب اللحية",
+          desc: "تشكيل وتنعيم اللحية مع خط نظيف ومرتب.",
+        },
+        {
+          title: "تنظيف البشرة",
+          desc: "غسيل وعناية بالبشرة تخلّي الوجه منعش ونظيف.",
+        },
+        {
+          title: "حلاقة الأولاد",
+          desc: "حلاقة هادية وودودة للصغار ببيتك.",
+        },
+      ],
     },
   },
   how: {
@@ -306,6 +327,27 @@ const tr: Dict = {
     individual: {
       lead: "Bireysel hizmetler mevcuttur:",
       body: "Erkek saç kesimi, sakal tıraşı ve cilt bakımı. Her hizmetin detayları ve fiyatı için bizimle iletişime geçin.",
+      eyebrow: "Ayrı hizmetler",
+      title: "Her hizmet tek başına",
+      subtitle: "Size uygun olanı seçin — tek başına veya Tam Paket içinde.",
+      items: [
+        {
+          title: "Erkek saç kesimi",
+          desc: "Tarzınıza uygun profesyonel kesim ve şekillendirme.",
+        },
+        {
+          title: "Sakal tıraşı",
+          desc: "Sakal şekillendirme ve yumuşatma, net ve düzgün çizgi.",
+        },
+        {
+          title: "Cilt bakımı",
+          desc: "Yüzü taze ve temiz hissettiren yıkama ve cilt özeni.",
+        },
+        {
+          title: "Çocuk tıraşı",
+          desc: "Evde, küçükler için sakin ve sıcak bir tıraş.",
+        },
+      ],
     },
   },
   how: {
