@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cairo, Tajawal } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import { I18nProvider } from "@/components/site/i18n-provider";
 
 const cairo = Cairo({
   variable: "--font-cairo",
@@ -17,27 +18,32 @@ const tajawal = Tajawal({
   display: "swap",
 });
 
+// Inline script to set <html dir/lang> before hydration, preventing a flash.
+const initLangScript = `(function(){try{var l=localStorage.getItem('milad-lang');if(l==='tr'){document.documentElement.lang='tr';document.documentElement.dir='ltr';}else{document.documentElement.lang='ar';document.documentElement.dir='rtl';}}catch(e){}})();`;
+
 export const metadata: Metadata = {
-  title: "الحلاق ميلاد | حلاقة رجالية منزلية في إسطنبول",
+  title: "الحلاق ميلاد | Berber Milad — حلاقة منزلية في إسطنبول / Evde Berber İstanbul",
   description:
-    "حلاقك يأتي إلى منزلك في إسطنبول. حلاقة شعر الرجال، تنسيق اللحية، تنظيف البشرة، وحلاقة الأطفال — بأسعار واضحة وحجز مباشر عبر WhatsApp.",
+    "حلاقة رجالية ببيتك بإسطنبول — شعر، لحية، تنظيف بشرة، وحلاقة أولاد. İstanbul'da evde erkek berberi — saç, sakal, cilt bakımı ve çocuk tıraşı.",
   keywords: [
     "حلاق منزلي",
     "حلاق إسطنبول",
     "حلاقة رجالية",
     "الحلاق ميلاد",
-    "حلاقة الأطفال",
-    "تنظيف البشرة",
-    "تنسيق اللحية",
+    "evde berber",
+    "berber İstanbul",
+    "erkek tıraşı",
+    "çocuk tıraşı",
   ],
-  authors: [{ name: "الحلاق ميلاد" }],
+  authors: [{ name: "Berber Milad / الحلاق ميلاد" }],
   icons: { icon: "/logo.svg" },
   openGraph: {
-    title: "الحلاق ميلاد | حلاقة رجالية منزلية في إسطنبول",
+    title: "الحلاق ميلاد | Berber Milad",
     description:
-      "حلاقة رجالية في منزلك بإسطنبول — شعر، لحية، تنظيف بشرة، وحلاقة أطفال. أسعار معلنة وحجز مباشر.",
+      "حلاقة رجالية ببيتك بإسطنبول. İstanbul'da evde berber hizmeti.",
     type: "website",
     locale: "ar",
+    alternateLocale: ["tr"],
   },
 };
 
@@ -48,10 +54,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ar" dir="rtl" suppressHydrationWarning className="dark">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: initLangScript }} />
+      </head>
       <body
         className={`${cairo.variable} ${tajawal.variable} font-sans antialiased bg-background text-foreground`}
       >
-        {children}
+        <I18nProvider>{children}</I18nProvider>
         <Toaster />
       </body>
     </html>

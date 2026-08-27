@@ -1,8 +1,11 @@
+"use client";
+
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Phone } from "lucide-react";
 import { WhatsAppIcon } from "./icons";
 import { telUrl, whatsappMessageUrl } from "@/lib/site-config";
+import { useI18n } from "@/lib/i18n";
 
 /* ----------------------------- Section Heading ---------------------------- */
 
@@ -23,7 +26,7 @@ export function SectionHeading({
     <div
       className={cn(
         "flex flex-col gap-3",
-        align === "center" ? "items-center text-center" : "items-start text-right",
+        align === "center" ? "items-center text-center" : "items-start text-start",
         className
       )}
     >
@@ -54,7 +57,7 @@ export function SectionHeading({
 
 export function WhatsAppButton({
   className,
-  children = "احجز الآن عبر WhatsApp",
+  children,
   size = "lg",
   withMessage = true,
 }: {
@@ -63,7 +66,11 @@ export function WhatsAppButton({
   size?: "default" | "lg" | "sm";
   withMessage?: boolean;
 }) {
-  const href = withMessage ? whatsappMessageUrl : whatsappMessageUrl.split("?")[0];
+  const { t } = useI18n();
+  const label = children ?? t.hero.whatsapp;
+  const href = withMessage
+    ? whatsappMessageUrl
+    : whatsappMessageUrl.split("?")[0];
   const sizes: Record<string, string> = {
     default: "h-10 px-5 text-sm",
     lg: "h-12 px-7 text-base sm:h-14 sm:px-8 sm:text-lg",
@@ -74,28 +81,30 @@ export function WhatsAppButton({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="احجز موعد عبر WhatsApp"
+      aria-label={t.hero.whatsapp}
       className={cn(
         "group inline-flex items-center justify-center gap-2.5 rounded-full bg-gold-gradient font-bold text-black shadow-gold transition-all hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0",
         sizes[size],
         className
       )}
     >
-      <WhatsAppIcon className="size-5 shrink-0" />
-      <span>{children}</span>
+      <WhatsAppIcon className="size-5 shrink-0 transition-transform group-hover:scale-110" />
+      <span>{label}</span>
     </a>
   );
 }
 
 export function CallButton({
   className,
-  children = "اتصل الآن",
+  children,
   size = "lg",
 }: {
   className?: string;
   children?: React.ReactNode;
   size?: "default" | "lg" | "sm";
 }) {
+  const { t } = useI18n();
+  const label = children ?? t.hero.call;
   const sizes: Record<string, string> = {
     default: "h-10 px-5 text-sm",
     lg: "h-12 px-7 text-base sm:h-14 sm:px-8 sm:text-lg",
@@ -104,7 +113,7 @@ export function CallButton({
   return (
     <a
       href={telUrl}
-      aria-label="اتصل بالحلاق ميلاد"
+      aria-label={t.header.callNow}
       className={cn(
         "inline-flex items-center justify-center gap-2.5 rounded-full border-2 border-gold/50 bg-transparent font-bold text-gold transition-all hover:bg-gold/10 hover:border-gold",
         sizes[size],
@@ -112,7 +121,7 @@ export function CallButton({
       )}
     >
       <Phone className="size-5 shrink-0" />
-      <span>{children}</span>
+      <span>{label}</span>
     </a>
   );
 }
@@ -122,9 +131,9 @@ export function CallButton({
 export function GoldDivider({ className }: { className?: string }) {
   return (
     <div className={cn("flex items-center justify-center gap-3", className)}>
-      <span className="h-px w-12 bg-gradient-to-l from-gold/60 to-transparent" />
-      <ScissorsMark />
       <span className="h-px w-12 bg-gradient-to-r from-gold/60 to-transparent" />
+      <ScissorsMark />
+      <span className="h-px w-12 bg-gradient-to-l from-gold/60 to-transparent" />
     </div>
   );
 }

@@ -2,14 +2,12 @@
 
 import * as React from "react";
 import { Phone } from "lucide-react";
-import { siteConfig, telUrl, whatsappMessageUrl } from "@/lib/site-config";
+import { telUrl, whatsappMessageUrl } from "@/lib/site-config";
+import { useI18n } from "@/lib/i18n";
 import { WhatsAppIcon } from "./icons";
 
-/**
- * Mobile: full-width sticky bar pinned to the bottom with WhatsApp + Call.
- * Desktop: floating round WhatsApp button in the bottom corner.
- */
 export function StickyCTA() {
+  const { t } = useI18n();
   const [show, setShow] = React.useState(false);
 
   React.useEffect(() => {
@@ -31,7 +29,7 @@ export function StickyCTA() {
         <div className="flex items-stretch gap-2 p-3">
           <a
             href={telUrl}
-            aria-label="اتصل الآن"
+            aria-label={t.sticky.call}
             className="grid size-12 shrink-0 place-items-center rounded-xl border border-gold/40 text-gold"
           >
             <Phone className="size-5" />
@@ -40,10 +38,10 @@ export function StickyCTA() {
             href={whatsappMessageUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-1 items-center justify-center gap-2.5 rounded-xl bg-gold-gradient font-bold text-black shadow-gold"
+            className="flex flex-1 items-center justify-center gap-2.5 rounded-xl bg-gold-gradient text-sm font-bold text-black shadow-gold"
           >
             <WhatsAppIcon className="size-5" />
-            <span>احجز عبر WhatsApp</span>
+            <span>{t.sticky.whatsapp}</span>
           </a>
         </div>
       </div>
@@ -53,8 +51,8 @@ export function StickyCTA() {
         href={whatsappMessageUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="احجز عبر WhatsApp"
-        className={`fixed bottom-6 left-6 z-50 hidden size-14 place-items-center rounded-full bg-gold-gradient text-black shadow-gold transition-all duration-300 hover:scale-110 md:grid ${
+        aria-label={t.sticky.whatsapp}
+        className={`fixed bottom-6 start-6 z-50 hidden size-14 place-items-center rounded-full bg-gold-gradient text-black shadow-gold transition-all duration-300 hover:scale-110 md:grid ${
           show ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
@@ -64,5 +62,3 @@ export function StickyCTA() {
     </>
   );
 }
-
-export { siteConfig };

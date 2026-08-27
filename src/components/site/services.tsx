@@ -1,59 +1,65 @@
+"use client";
+
 import * as React from "react";
 import { Check, Baby, Crown } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
+import { useI18n } from "@/lib/i18n";
 import { SectionHeading, WhatsAppButton } from "./shared";
-import { cn } from "@/lib/utils";
+import { Reveal } from "./reveal";
 
 export function Services() {
+  const { t } = useI18n();
+
   return (
     <section id="services" className="relative py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeading
-          eyebrow="الخدمات والأسعار"
-          title={
-            <>
-              باقات واضحة <span className="text-gold-gradient">تناسب الجميع</span>
-            </>
-          }
-          description="اختر الخدمة المناسبة لك أو لعائلتك. الأسعار معلنة بوضوح — تواصل مباشرة لتأكيد الحجز."
-        />
+        <Reveal>
+          <SectionHeading
+            eyebrow={t.services.eyebrow}
+            title={
+              <>
+                {t.services.titleLead}{" "}
+                <span className="text-gold-gradient">{t.services.titleHighlight}</span>
+              </>
+            }
+            description={t.services.description}
+          />
+        </Reveal>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <FullPackageCard />
-          <KidsCard />
+          <Reveal delay={0.05}>
+            <FullPackageCard />
+          </Reveal>
+          <Reveal delay={0.12}>
+            <KidsCard />
+          </Reveal>
         </div>
 
-        {/* Individual services note */}
-        <div className="mt-8 rounded-2xl border border-border bg-card/50 p-5 sm:p-6">
-          <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-            <span className="font-bold text-foreground">خدمات فردية متاحة:</span>{" "}
-            حلاقة شعر الرجال، تنسيق اللحية، وتنظيف البشرة. تواصل معنا لمعرفة
-            التفاصيل والأسعار الخاصة بكل خدمة على حدة.
-          </p>
-        </div>
+        <Reveal delay={0.1}>
+          <div className="mt-8 rounded-2xl border border-border bg-card/50 p-5 sm:p-6">
+            <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <span className="font-bold text-foreground">
+                {t.services.individual.lead}
+              </span>{" "}
+              {t.services.individual.body}
+            </p>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
 }
 
 function FullPackageCard() {
-  const features = [
-    "حلاقة شعر الرجال باحتراف",
-    "تنسيق وتشكيل اللحية",
-    "تنظيف البشرة والعناية بها",
-    "خدمة منزلية كاملة في راحتك",
-  ];
+  const { t } = useI18n();
   return (
-    <div
-      className={cn(
-        "group relative overflow-hidden rounded-3xl border-2 border-gold/50 bg-card p-6 shadow-gold transition-all hover:border-gold sm:p-8"
-      )}
-    >
-      {/* popular badge */}
+    <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl border-2 border-gold/50 bg-card p-6 shadow-gold transition-all hover:border-gold hover:-translate-y-1 sm:p-8">
       <div className="absolute inset-x-0 top-0 h-1.5 barber-pole" />
-      <div className="absolute -left-12 top-6 -translate-y-1/2 rotate-[-45deg]">
-        <span className="bg-gold-gradient px-12 py-1 text-center text-xs font-bold text-black shadow">
-          الأكثر طلباً
+      {/* Badge — clean pill at top */}
+      <div className="mb-5 flex justify-center">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-gradient px-4 py-1 text-xs font-extrabold text-black shadow">
+          <Crown className="size-3.5" />
+          {t.services.full.badge}
         </span>
       </div>
 
@@ -63,9 +69,9 @@ function FullPackageCard() {
         </span>
         <div>
           <h3 className="font-display text-xl font-extrabold text-foreground sm:text-2xl">
-            الباقة الكاملة
+            {t.services.full.title}
           </h3>
-          <p className="text-sm text-muted-foreground">شعر + دقن + تنظيف البشرة</p>
+          <p className="text-sm text-muted-foreground">{t.services.full.sub}</p>
         </div>
       </div>
 
@@ -73,13 +79,11 @@ function FullPackageCard() {
         <span className="font-display text-5xl font-extrabold text-gold-gradient sm:text-6xl">
           {siteConfig.prices.fullPackage}
         </span>
-        <span className="mb-2 text-lg font-bold text-gold">
-          {siteConfig.prices.currency}
-        </span>
+        <span className="mb-2 text-lg font-bold text-gold">{t.currency}</span>
       </div>
 
       <ul className="mb-7 space-y-3">
-        {features.map((f) => (
+        {t.services.full.features.map((f) => (
           <li key={f} className="flex items-start gap-3 text-sm sm:text-base">
             <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gold/20 text-gold">
               <Check className="size-3.5" />
@@ -89,31 +93,35 @@ function FullPackageCard() {
         ))}
       </ul>
 
-      <WhatsAppButton className="w-full" size="lg">
-        احجز الباقة الكاملة
-      </WhatsAppButton>
+      <div className="mt-auto">
+        <WhatsAppButton className="w-full" size="lg">
+          {t.services.full.cta}
+        </WhatsAppButton>
+      </div>
     </div>
   );
 }
 
 function KidsCard() {
-  const features = [
-    "حلاقة احترافية للأطفال",
-    "بيئة مريحة وودودة في المنزل",
-    "عناية خاصة بالصغار",
-    "بدون انتظار في الصالون",
-  ];
+  const { t } = useI18n();
   return (
-    <div className="group relative overflow-hidden rounded-3xl border-2 border-border bg-card p-6 transition-all hover:border-gold/50 sm:p-8">
+    <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl border-2 border-border bg-card p-6 transition-all hover:border-gold/50 hover:-translate-y-1 sm:p-8">
+      <div className="mb-5 flex justify-center">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-background/60 px-4 py-1 text-xs font-bold text-gold">
+          <Baby className="size-3.5" />
+          {t.services.kids.title}
+        </span>
+      </div>
+
       <div className="mb-6 flex items-center gap-3">
         <span className="grid size-14 place-items-center rounded-2xl bg-gold/10 text-gold">
           <Baby className="size-7" />
         </span>
         <div>
           <h3 className="font-display text-xl font-extrabold text-foreground sm:text-2xl">
-            حلاقة أولاد
+            {t.services.kids.title}
           </h3>
-          <p className="text-sm text-muted-foreground">خدمة خاصة للأطفال</p>
+          <p className="text-sm text-muted-foreground">{t.services.kids.sub}</p>
         </div>
       </div>
 
@@ -122,12 +130,12 @@ function KidsCard() {
           {siteConfig.prices.kids}
         </span>
         <span className="mb-2 text-lg font-bold text-muted-foreground">
-          {siteConfig.prices.currency}
+          {t.currency}
         </span>
       </div>
 
       <ul className="mb-7 space-y-3">
-        {features.map((f) => (
+        {t.services.kids.features.map((f) => (
           <li key={f} className="flex items-start gap-3 text-sm sm:text-base">
             <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gold/15 text-gold">
               <Check className="size-3.5" />
@@ -137,15 +145,11 @@ function KidsCard() {
         ))}
       </ul>
 
-      <WhatsAppButton
-        className="w-full"
-        size="lg"
-        withMessage={false}
-      >
-        احجز حلاقة أولاد
-      </WhatsAppButton>
+      <div className="mt-auto">
+        <WhatsAppButton className="w-full" size="lg" withMessage={false}>
+          {t.services.kids.cta}
+        </WhatsAppButton>
+      </div>
     </div>
   );
 }
-
-

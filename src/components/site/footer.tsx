@@ -1,13 +1,19 @@
+"use client";
+
 import * as React from "react";
 import { Phone, MapPin } from "lucide-react";
-import { siteConfig, telUrl } from "@/lib/site-config";
+import { siteConfig, telUrl, whatsappMessageUrl } from "@/lib/site-config";
+import { useI18n, fmt } from "@/lib/i18n";
 import { WhatsAppIcon } from "./icons";
 
 export function Footer() {
+  const { t } = useI18n();
+  const year = new Date().getFullYear();
+
   return (
     <footer className="mt-auto border-t border-gold/15 bg-card/40">
       <div className="mx-auto max-w-6xl px-4 py-10 pb-28 sm:px-6 sm:py-12 md:pb-12">
-        <div className="flex flex-col items-center gap-6 text-center md:flex-row md:items-start md:justify-between md:text-right">
+        <div className="flex flex-col items-center gap-6 text-center md:flex-row md:items-start md:justify-between md:text-start">
           {/* Brand */}
           <div className="flex flex-col items-center gap-3 md:items-start">
             <div className="flex items-center gap-3">
@@ -16,15 +22,13 @@ export function Footer() {
               </span>
               <div className="flex flex-col leading-none">
                 <span className="font-display text-lg font-extrabold text-foreground">
-                  {siteConfig.name}
+                  {t.brand.name}
                 </span>
-                <span className="mt-0.5 text-xs text-gold">
-                  حلاقة منزلية · {siteConfig.city}
-                </span>
+                <span className="mt-0.5 text-xs text-gold">{t.footer.tagline}</span>
               </div>
             </div>
             <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-              حلاقة رجالية في منزلك بإسطنبول — شعر، لحية، تنظيف بشرة، وحلاقة أطفال.
+              {t.footer.about}
             </p>
           </div>
 
@@ -38,36 +42,28 @@ export function Footer() {
               <span dir="ltr">{siteConfig.phoneDisplay}</span>
             </a>
             <a
-              href={whatsappLink()}
+              href={whatsappMessageUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-gold"
             >
               <WhatsAppIcon className="size-4" />
-              راسلنا عبر WhatsApp
+              {t.footer.whatsapp}
             </a>
             <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
               <MapPin className="size-3.5 text-gold" />
-              {siteConfig.city}، تركيا
+              {t.footer.location}
             </span>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 text-center text-xs text-muted-foreground sm:flex-row sm:text-right">
-          <p>
-            © {new Date().getFullYear()} {siteConfig.name} — جميع الحقوق محفوظة.
-          </p>
-          <p className="text-muted-foreground/70">
-            هذا الموقع نسخة تجريبية (Demo) لعرض الخدمة.
-          </p>
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 text-center text-xs text-muted-foreground sm:flex-row sm:text-start">
+          <p>{fmt(t.footer.rights, { year: String(year) })}</p>
+          <p className="text-muted-foreground/70">{t.footer.demo}</p>
         </div>
       </div>
     </footer>
   );
-}
-
-function whatsappLink() {
-  return `https://wa.me/${siteConfig.phoneDigits}`;
 }
 
 function BarberScissors({ className }: { className?: string }) {

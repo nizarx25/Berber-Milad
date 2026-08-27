@@ -1,51 +1,40 @@
+"use client";
+
 import * as React from "react";
 import { MessageCircle, CalendarClock, MapPin, Scissors } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 import { SectionHeading } from "./shared";
+import { Reveal } from "./reveal";
 
-const steps = [
-  {
-    icon: MessageCircle,
-    title: "تواصل عبر WhatsApp",
-    desc: "أرسل لنا رسالة سريعة لبدء عملية الحجز في أي وقت يناسبك.",
-  },
-  {
-    icon: CalendarClock,
-    title: "حدد الخدمة والموعد",
-    desc: "اختر الخدمة المناسبة لك أو لأطفالك، والوقت الأنسب للحلاقة.",
-  },
-  {
-    icon: MapPin,
-    title: "أرسل موقع المنزل",
-    desc: "شارك موقعك لتأكيد تغطية الخدمة في منطقتك قبل الموعد.",
-  },
-  {
-    icon: Scissors,
-    title: "يأتي الحلاق إليك",
-    desc: "نصل إلى منزلك في الموعد المحدد ونقدم الخدمة باحتراف وراحة.",
-  },
-];
+const stepIcons = [MessageCircle, CalendarClock, MapPin, Scissors];
 
 export function HowItWorks() {
+  const { t } = useI18n();
+
   return (
     <section id="how" className="relative overflow-hidden py-16 sm:py-24">
-      {/* Subtle background */}
       <div className="absolute inset-0 -z-10 bg-grid opacity-40" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-gold/[0.03] to-transparent" />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeading
-          eyebrow="طريقة الحجز"
-          title={
-            <>
-              احجز في <span className="text-gold-gradient">أربع خطوات</span> بسيطة
-            </>
-          }
-          description="من الرسالة الأولى حتى الحلاقة في منزلك — مسار واضح وسريع دون تعقيد."
-        />
+        <Reveal>
+          <SectionHeading
+            eyebrow={t.how.eyebrow}
+            title={
+              <>
+                {t.how.titleLead}{" "}
+                <span className="text-gold-gradient">{t.how.titleHighlight}</span>
+              </>
+            }
+            description={t.how.description}
+          />
+        </Reveal>
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((s, i) => (
-            <StepCard key={s.title} step={i + 1} {...s} />
+          {t.how.steps.map((s, i) => (
+            <Reveal key={s.title} delay={i * 0.08}>
+              <StepCard step={i + 1} icon={stepIcons[i]} title={s.title} desc={s.desc} />
+            </Reveal>
           ))}
         </div>
       </div>
@@ -65,9 +54,8 @@ function StepCard({
   desc: string;
 }) {
   return (
-    <div className="group relative rounded-2xl border border-border bg-card/60 p-6 transition-all hover:border-gold/40 hover:bg-card">
-      {/* Step number */}
-      <span className="absolute -top-3 right-6 grid size-8 place-items-center rounded-full bg-gold-gradient font-display text-sm font-extrabold text-black shadow-gold">
+    <div className="group relative h-full rounded-2xl border border-border bg-card/60 p-6 pt-8 transition-all hover:border-gold/40 hover:bg-card hover:-translate-y-1">
+      <span className="absolute -top-3 start-6 grid size-8 place-items-center rounded-full bg-gold-gradient font-display text-sm font-extrabold text-black shadow-gold">
         {step}
       </span>
 
@@ -75,9 +63,7 @@ function StepCard({
         <Icon className="size-7" />
       </span>
 
-      <h3 className="mb-2 font-display text-lg font-bold text-foreground">
-        {title}
-      </h3>
+      <h3 className="mb-2 font-display text-lg font-bold text-foreground">{title}</h3>
       <p className="text-sm leading-relaxed text-muted-foreground">{desc}</p>
     </div>
   );
